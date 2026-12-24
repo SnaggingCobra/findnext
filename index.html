@@ -11,9 +11,75 @@
     <header class="navbar">
         <a href="/" class="logo">FindNext</a>
         <nav>
-            <a href="#discover" class="nav-button"
+            <a href="#discover" class="nav-button">Discover</a>
+            <a href="#moods">Mood</a>
+            <a href="#watchlist">Watchlist</a>
         </nav>
+
+        <a href="#discover" class="nav-button">Explore Movies</a>
     </header>
+
+    <main>
+        <section class="hero" id="discover">
+            <p class="eyebrow">Your Next Movie to watch</p>
+
+            <h1>
+                Find Something with your Intrerest
+            </h1>
+
+            <p class="hero-discription">
+                Discover Movies that mtch your mood
+            </p>
+            <form class="search-box" id="search-form">
+                <input 
+                type="text"
+                id="movie-search"
+                placeholder="Search your Movie"
+                autocomplete="off"
+                >
+                <button type="submit">Search</button>
+            </form>
+            <p class="search-hint">Coudnt find what to watch? the you are in right place</p>
+
+        </section>
+
+        <section class="movie-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Trending </p>
+                    <h2>Popular right now</h2>
+                </div>
+
+                <a href="#discover">View all</a>
+            </div>
+            <div class="movie-grid" id="trending-movies">
+                <p class="empty-message">Movies here</p>
+            </div>
+        </section>
+
+            <section class="mood-section" id="moods">
+                <p class="eyebrow">Pick Your todays Feeling</p>
+                <h2>Whats your Mood</h2>
+
+                <div class="mood-list">
+                    <button class="mood-button">Mind bending</button>
+                    <button class="mood-button">feeling Good</button>
+                    <button class="mood-button">Adrenaline</button>
+                    <button class="mood-button">Emotional</button>
+                    <button class="mood-button">scary</button>
+                </div>
+        </section>
+
+        <section class="watchlist-section" id="watchlist">
+            <p class="eyebrow"> Watchlater</p>
+            <h2>Your watchlist</h2>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="logo">FindNext</a>
+        <p>Find your next interest</p>
+    </footer>
     
 </body>
 </html>
