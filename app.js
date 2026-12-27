@@ -116,3 +116,41 @@ function showMovies(movies, container) {
 
 }
 
+async function searchMovie(query) {
+    if (!query.trim()) return;
+
+    sectionTitle.textContent = ' Results for "${query}"';
+    trendingMovies.innerHTML = '<p class="empty-message">Searching....</p>';
+    
+    try {
+        currentMovies = await getMovies("search", query);
+        showMovies(currentMovies, trendingMovies);
+
+    } 
+    catch (error) {
+        showError(error, trendingMovies);
+    }
+}
+
+async function findByMood(mood)  {
+    sectionTitle.textContent = mood;
+    trendingMovies.innerHTML = 
+    '<p class="empty-message">Finding Movies...</p>';
+
+    try {
+        currentMovies = await getMovies("mood", mood);
+        showMovies(currentMovies, trendingMovies);
+
+    } catch (error) {
+        showError(error, trendingMovies);
+
+    }
+}
+
+function toggleWatchlist(movie) {
+    const saved = watchlist.some(item => item.id === movie.id);
+
+    if (saved) {
+        watchlist = watchlist.filter(item => item.id)
+    }
+}
