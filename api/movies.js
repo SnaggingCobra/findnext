@@ -14,15 +14,15 @@ module.exports = async (req, res) => {
         });
     }
 
-    const apiKey = process.env.TMBD_API_KEY;
+    const apiKey = process.env.TMDB_API_KEY;
 
     if (!apiKey) {
         return res.status(500).json({
-            message: "TMBD API key is missing"
+            message: "TMDB API key is missing"
         });
     }
 
-    const { type, query, mood} = req.query;
+    const { type, query, mood, language, platform } = req.query;
 
     let endpoint;
     const params = new URLSearchParams({
@@ -30,8 +30,26 @@ module.exports = async (req, res) => {
     });
 
     if (type === "trending") {
-        endpoint = "/trending/movies/week";
+        endpoint = "/trending/movie/week";
 
+    }
+    else if (type === "recommend") {
+        const genres = moods[mood];
+
+        if (!genres) {
+            return res.status(400).json({
+                message: "Please choose a mood"
+            });
+        }
+
+        endpoint = "/discover/movie";
+        params.set("with_genres", genres.join(","));
+        params.set("sort_by", "popularity.desc");
+        params.set("include_adult", "false");
+
+        if (language) params.set("with_original_language", language);
+        if (platform) params.set("with_watch_providers", platform);
+        if (platform) params.set("watch_region", "US");
     }
     else if (type === "search") {
         if (!query || !query.trim()) {
@@ -54,8 +72,8 @@ module.exports = async (req, res) => {
         }
 
         endpoint = "/discover/movie";
-        params.set("with_geners", genres.join(","));
-        params.set("sort_by", "poopularity.desc");
+        params.set("with_genres", genres.join(","));
+        params.set("sort_by", "popularity.desc");
 
     }
     else {
@@ -85,7 +103,7 @@ module.exports = async (req, res) => {
 
 }
 catch (error) {
-    console.error("TMBD request fail");
+    console.error("TMDB request failed:", error);
 
     return res.status(500).json({
         message: "Unable to fetch movie"

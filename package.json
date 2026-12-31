@@ -1,12 +1,12 @@
-
 {
   "name": "findnext",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vercel dev"
+    "dev": "node server.js",
+    "start": "node server.js"
   },
   "devDependencies": {
-    "vercel": "^latest"
+    "vercel": "^69.12.0"
   }
 }
