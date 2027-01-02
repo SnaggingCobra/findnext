@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindNext.Movies</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">FindNext<span>.</span>Movies</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#recommend">Movies</a>
+            <a href="#books">Books</a>
+            <a href="#music">Music</a>
+            
+        </nav>
+        <a href="#home" class="header-action">Explore</a>
+
+    </header>
+
+    <main>
+        <section class="home-section" id="home">
+            <div class="home-content">
+                <p class="eyebrow">Welcome To FindNext</p>
+                <p class="home-description">Find your next favorite movie, book or something else</p>
+
+            </div>
+
+            <div  class="category-grid">
+                <a href="#recommend" class="category-card">
+                    
+                    <h3>Movies</h3>
+                    <p> Find your next favorite movie</p>
+                </a>
+                <a href="#books" class="category-card">
+                    
+                    <h3>Books</h3>
+                    <p> Find your next favorite book</p>
+                </a>
+                <a href="#music" class="category-card">
+                    <h3>Music</h3>
+                    <p> Find your next favorite song</p>
+                </a>
+            </div>
+        </section>
+        <section class="hero" id="recommend">
+            <div class="hero-copy">
+                <p class="eyebrow">movie recommendations</p>
+                <h1>What do you feel like <span>watching?</span></h1>
+                <p class="hero-description">
+                    Tell us your mood, language, and streaming platform. We will find the right movie for tonight.
+                </p>
+            </div>
+
+            <div class="recommendation-panel">
+                <div class="panel-heading">
+                    <h2>Build your recommendation</h2>
+                    <p class="step-label">Your preferences</p>
+                </div>
+                <form class="recommendation-form" id="recommendation-form">
+                    <div class="field">
+                        <label for="mood-select">Mood</label>
+                        <select id="mood-select" name="mood" required>
+                            <option value="">Choose a mood</option>
+                            <option value="Mind bending">Mind bending</option>
+                            <option value="Feel good">Feel good</option>
+                            <option value="Adrenaline">Adrenaline</option>
+                            <option value="Emotional">Emotional</option>
+                            <option value="Something scary">Something scary</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="language-select">Language</label>
+                        <select id="language-select" name="language">
+                            <option value="">Any language</option>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="es">Spanish</option>
+                            <option value="ko">Korean</option>
+                            <option value="ja">Japanese</option>
+                            <option value="fr">French</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="platform-select">Platform</label>
+                        <select id="platform-select" name="platform">
+                            <option value="">Any platform</option>
+                            <option value="8">Netflix</option>
+                            <option value="119">Amazon Prime Video</option>
+                            <option value="337">Disney+</option>
+                            <option value="2">Apple TV</option>
+                            <option value="15">Hulu</option>
+                        </select>
+                    </div>
+                    <button class="recommend-button" type="submit">Find my movie</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="movie-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Your recommendations</p>
+                    <h2 id="section-title">Waiting for your preferences</h2>
+                </div>
+                <p class="results-summary" id="results-summary">Choose the details above to begin.</p>
+            </div>
+            <div class="movie-grid" id="trending-movies">
+                <p class="empty-message">Your movie recommendations will appear here.</p>
+            </div>
+        </section>
+
+        <section class="watchlist-section" id="watchlist">
+            <p class="eyebrow">Save for later</p>
+            <h2>Your Watchlist</h2>
+            <p>Movies you want to watch next.</p>
+            <div class="movie-grid" id="watchlist-movies">
+                <p class="empty-message">Your watchlist is empty.</p>
+            </div>
+        </section>
+        <section class="watchlist-section" id="books">
+            <p class="eyebrow">Discover something </p>
+            <h2>Books</h2>
+            <p>Find your next favourite book</p>
+        </section>
+
+        <section class="watchlust-section" id="music">
+            <p class="eyebrow">Discover your Music</p>
+            
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="logo">FindNext<span>.</span></a>
+        <p>Find your next interest</p>
+    </footer>
+    
+</body>
+</html>
